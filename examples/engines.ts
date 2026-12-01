@@ -170,6 +170,29 @@ export function scoreCohort(
   return { results, highRiskCount, avgRisk };
 }
 
+/**
+ * Educational side-by-side of two profiles (e.g. at-risk vs active demos).
+ * Does not claim either profile is a real account.
+ */
+export function compareChurnRisk(
+  a: PlayerActivityProfile,
+  b: PlayerActivityProfile
+): {
+  a: ChurnRiskResult;
+  b: ChurnRiskResult;
+  scoreDelta: number;
+  aHigherRisk: boolean;
+} {
+  const fa = scoreChurnRisk(a);
+  const fb = scoreChurnRisk(b);
+  return {
+    a: fa,
+    b: fb,
+    scoreDelta: fa.riskScore - fb.riskScore,
+    aHigherRisk: fa.riskScore > fb.riskScore,
+  };
+}
+
 export function demoAtRiskProfile(): PlayerActivityProfile {
   return {
     account: "player_at_risk",
