@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  compareChurnRisk,
   demoActiveProfile,
   demoAtRiskProfile,
   scoreChurnRisk,
@@ -32,5 +33,11 @@ describe("scoreChurnRisk", () => {
     expect(c.results).toHaveLength(2);
     expect(c.highRiskCount).toBe(1);
     expect(c.avgRisk).toBe(44);
+  });
+
+  it("compareChurnRisk ranks at-risk above active (Δ71)", () => {
+    const row = compareChurnRisk(demoAtRiskProfile(), demoActiveProfile());
+    expect(row.aHigherRisk).toBe(true);
+    expect(row.scoreDelta).toBe(71);
   });
 });
